@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONGRATULATIONS! YOU WON A SMARTPHONE!</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .promo-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            max-width: 400px;
+            width: 100%;
+            overflow: hidden;
+            text-align: center;
+            border: 2px solid #ff0055;
+        }
+
+        .banner {
+            background: linear-gradient(135deg, #ff0055, #ff5050);
+            color: white;
+            padding: 20px;
+        }
+
+        .banner h1 {
+            font-size: 22px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: pulse 1s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.03); }
+        }
+
+        .content {
+            padding: 25px 20px;
+        }
+
+        .prize-img {
+            font-size: 60px;
+            margin: 10px 0;
+        }
+
+        .notice {
+            color: #333;
+            font-size: 14px;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .highlight {
+            color: #d90429;
+            font-weight: bold;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #ff0055;
+        }
+
+        .claim-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: #00c853;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 200, 83, 0.4);
+            transition: 0.2s;
+        }
+
+        .claim-btn:hover {
+            background-color: #00e676;
+        }
+
+        /* HACKED OVERLAY */
+        #hacked-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            color: #00ff00;
+            font-family: 'Courier New', Courier, monospace;
+            padding: 30px;
+            z-index: 9999;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .warning-text {
+            color: #ff0000;
+            font-size: 28px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+            animation: blink 0.5s infinite;
+        }
+
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        .log-box {
+            font-size: 16px;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CONTEST/SCAM CARD -->
+    <div class="promo-card" id="promoCard">
+        <div class="banner">
+            <h1>🎉 YOU ARE TODAY'S WINNER! 🎉</h1>
+        </div>
+        <div class="content">
+            <div class="prize-img">📱</div>
+            <p class="notice">
+                Congratulations! Selected user ka para manalo ng brand new <span class="highlight">Smartphone</span>! 
+                <br><br>
+                I-claim ang premyo sa pamamagitan ng pag-login ng iyong Account details sa ibaba:
+            </p>
+
+            <form id="scamForm">
+                <div class="input-group">
+                    <label>ACCOUNT NAME / EMAIL:</label>
+                    <input type="text" id="victimName" placeholder="Enter Email or Username" required autocomplete="off">
+                </div>
+
+                <div class="input-group">
+                    <label>PASSWORD:</label>
+                    <input type="password" id="victimPass" placeholder="Enter Password" required autocomplete="off">
+                </div>
+
+                <button type="submit" class="claim-btn">CLAIM YOUR SMARTPHONE NOW</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- SIMULATED HACK SCREEN -->
+    <div id="hacked-screen">
+        <div class="warning-text">⚠️ WARNING: YOU HAVE BEEN HACKED! ⚠️</div>
+        <div class="log-box" id="terminalLogs"></div>
+    </div>
+
+    <script>
+        const form = document.getElementById('scamForm');
+        const promoCard = document.getElementById('promoCard');
+        const hackedScreen = document.getElementById('hacked-screen');
+        const logs = document.getElementById('terminalLogs');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('victimName').value;
+            const pass = document.getElementById('victimPass').value;
+
+            // Trigger Fullscreen / Dramatic Switch
+            promoCard.style.display = 'none';
+            hackedScreen.style.display = 'block';
+
+            // Fake Extraction Sequence
+            const messages = [
+                `[!] CAPTURED CREDENTIALS...`,
+                `[+] USERNAME / EMAIL : ${name}`,
+                `[+] PASSWORD         : ${pass}`,
+                `----------------------------------------`,
+                `[>] ACCESSING PERSONAL DATA...`,
+                `[>] EXTRACTING CONTACTS LIST... [100%]`,
+                `[>] EXTRACTING BANKING INFORMATION... [100%]`,
+                `[>] UPLOADING DATA TO REMOTE SERVER...`,
+                `----------------------------------------`,
+                `[!] SYSTEM COMPROMISED. DO NOT TRUST UNVERIFIED PRIZE LINKS!`
+            ];
+
+            let delay = 0;
+            messages.forEach((msg) => {
+                setTimeout(() => {
+                    logs.innerHTML += `<div>${msg}</div>`;
+                }, delay);
+                delay += 700;
+            });
+        });
+    </script>
+
+</body>
+</html>
